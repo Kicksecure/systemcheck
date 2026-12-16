@@ -21,7 +21,6 @@ user ALL=NOPASSWD: /usr/bin/systemctl --no-pager --no-block status qubes-updates
 
 user ALL=NOPASSWD: /usr/libexec/helper-scripts/apt-get-update-simulate
 user ALL=NOPASSWD: /usr/libexec/helper-scripts/apt-get-update-kill-helper
-user ALL=NOPASSWD: /usr/sbin/anondate
 
 ## check_package_manager_running_helper
 user ALL=NOPASSWD: /usr/bin/fuser /var/lib/dpkg/lock /var/cache/apt/archives/lock
@@ -30,16 +29,10 @@ user ALL=NOPASSWD: /usr/bin/fuser /var/lib/dpkg/lock /var/cache/apt/archives/loc
 user ALL=NOPASSWD: /usr/sbin/ifconfig eth0
 user ALL=NOPASSWD: /usr/sbin/ifconfig eth1
 
-## required for check_kernel_messages
-user ALL=NOPASSWD: /usr/bin/dmesg ""
-
 ## required for check_spectre_meltdown
 user ALL=NOPASSWD: /usr/bin/spectre-meltdown-checker --paranoid
 
 ## required for check_services
-user ALL=NOPASSWD: /usr/sbin/apparmor-info --boot
-user ALL=NOPASSWD: /usr/bin/journalctl --boot --no-pager
-user ALL=NOPASSWD: /usr/bin/journalctl --boot --no-pager --priority=0..4
 user ALL=NOPASSWD: /usr/bin/journalctl --boot --no-pager -u whonix-firewall
 user ALL=NOPASSWD: /usr/bin/systemctl --no-pager --no-block status whonix-firewall
 user ALL=NOPASSWD: /usr/bin/systemctl --no-pager --no-block --no-legend --failed
